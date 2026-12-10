@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The open lower endpoint excludes n². At n=1 the open source interval (1, 9/4) and the Lean interval (1, 2] both contain the prime 2.",
+      "clause": "prime-count",
+      "conclusion": "Each value a(n) counts exactly the primes lying between n² and the next half-integer square.",
+      "definitions": "Finset.Ioc supplies the lower-open, upper-closed integer interval. Filtering with Nat.Prime and taking card gives the number of primes.",
+      "dependencies": "Mathlib supplies Finset.Ioc for natural endpoints and Nat.Prime for the filter. No estimate about primes enters the definition.",
+      "hypotheses": "For the source count the index is positive. The same finite interval construction also has a well-defined value on Lean’s extra index zero.",
+      "nonvacuity": "The count is defined even when the prime filter returns the empty set. The source and Lean counts at n=1 both equal one.",
+      "quantifiers": "The local function a defines a count for each natural index. The source uses it at the positive indices fixed by OFFSET.",
+      "scope_and_credit": "The source definition is in A089610 NAME and the starting index is in OFFSET. The entry credits Cino Hilliard.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer endpoint n²+n satisfies the original strict upper bound. Its inclusion matters at n=1, where that endpoint is the prime 2.",
+      "clause": "integer-endpoints",
+      "conclusion": "The original inequalities select exactly the Finset.Ioc values with n² < p and p ≤ n²+n, so the two prime counts agree.",
+      "definitions": "Expanding the upper endpoint gives n²+n+1/4. An integer strictly below it is at most n²+n, and the converse holds.",
+      "dependencies": "The endpoint conversion uses the square expansion and the unit spacing of integers. Mathlib supplies the finite interval and primality filter.",
+      "hypotheses": "The conversion uses that the candidate p and n²+n are integers. Primality is the unchanged filter on those candidates.",
+      "nonvacuity": "The membership equivalence holds for every integer candidate, including an index with an empty resulting prime set.",
+      "quantifiers": "For every natural index n and integer prime p, the endpoint calculation gives an equivalence of the two membership tests.",
+      "scope_and_credit": "The frozen README makes the calculation explicit. The 2008 Noe comment and the OEIS Mathematica and PARI entries also identify the same count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the Lean witness is zero it can be raised to one. At a positive source threshold all qualifying Lean indices and their successors stay positive.",
+      "clause": "offset-and-zero",
+      "conclusion": "Allowing zero among possible Lean thresholds gives an equivalent eventual strict-increase assertion on the OEIS positive indices.",
+      "definitions": "The source index starts at one. The extra Lean index zero gives an empty Finset.Ioc with both endpoints zero and hence a zero count.",
+      "dependencies": "The offset equivalence follows from max(N, 1) ≥ N and max(N, 1) ≥ 1, together with the inclusion of positive integers in the naturals.",
+      "hypotheses": "For the raised threshold one has both n ≥ 1 and n ≥ N, so the count agrees with the source and the original comparison premise holds.",
+      "nonvacuity": "Raising a finite natural threshold leaves an infinite tail, including the new threshold itself, on which the comparisons are required.",
+      "quantifiers": "Every Lean witness N can be raised to max(N, 1). Conversely a positive integer source witness is a natural witness for the Lean statement.",
+      "scope_and_credit": "The minimum source index is taken from OEIS OFFSET 1,4. The extension to index zero and the threshold adjustment are documented in the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison at n=N is included because the bound is inclusive. Equality of consecutive counts fails the strict comparison.",
+      "clause": "eventual-strict-increase",
+      "conclusion": "The target is the affirmative strict inequality a n < a (n + 1) at each qualifying index. The separate solution proves its negation.",
+      "definitions": "Both sides of the comparison use the same prime-count function. Its second argument is the successor index n+1.",
+      "dependencies": "The target uses natural order and addition with the local prime count. The pinned upstream result applies after unfolding claim and a.",
+      "hypotheses": "The natural index is subject to N ≤ n. The source’s positive starting index is accounted for by increasing N to at least one.",
+      "nonvacuity": "For any chosen N, taking n=N satisfies the premise, and all later indices must satisfy the same strict comparison.",
+      "quantifiers": "One threshold N is chosen before quantifying over every index n at or above it. The order matches the second assertion of the COMMENTS paragraph.",
+      "scope_and_credit": "Hilliard’s conjecture is the second assertion in the first COMMENTS paragraph. TrureTuring supplies the later disproof of this assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "140cae8e273602e92ba8d4741bf86075917cbce722309c33d76888b7e32d39cf",
+  "repository": "lean4human/L4H-20261210-133353-F019-HilliardA089610EventualStrictIncrease",
+  "reviewer_operation": "site-review-gwGWHRdK_ICmfr9z6XksRoa1BU0k2r1fMvdR9UwgfbQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README contains the prime count, its integer endpoint conversion, the zero-index extension and the question about a single threshold of strict increase. Each cited substring occurs in that README and each Lean fragment occurs in the frozen Target.lean. The OEIS NAME and OFFSET define the sequence and its domain, and the exact second assertion in the first COMMENTS paragraph supplies the existential threshold and universal strict comparison. The other two conjectures on the page are independently stated. The later TrureTuring disproof applies to this entire proposition.",
+  "source_digest": "4275179c2e28ab6b37a6c123a69c458ed1bae8661fd9201c49cc2bef5c635432",
+  "target_id": "proposition"
+}
