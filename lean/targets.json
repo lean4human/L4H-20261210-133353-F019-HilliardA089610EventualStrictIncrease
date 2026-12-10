@@ -24,6 +24,30 @@
           "value": "猜想问是否从某个下标起，相邻两项的素数计数每次至少增加一。否证意味着对任意给定的阈值，都能在不低于阈值的下标找到一次不增加。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower endpoint is excluded and the integer upper endpoint is included. At n=1 this includes the prime 2. At n=0 the Lean interval is empty, and raising the threshold to at least one omits this added index.",
+        "correspondence": {
+          "conclusion": "The target asks for strict increase from a single threshold onward, with a(n) strictly less than a(n+1) at every eligible index.",
+          "correspondence": "The interval endpoints give the same admissible primes and changing the threshold to at least one gives the same eventual property. The fixed declaration result negates this exact target.",
+          "definitions": "The Lean count is the cardinality of the natural interval Finset.Ioc with lower endpoint n² and upper endpoint n²+n, filtered by Nat.Prime. The original open upper endpoint is one quarter above the Lean endpoint.",
+          "hypotheses": "For a given natural threshold N, the only premise at an index n is N ≤ n. The OEIS domain starts at 1 and one may raise a Lean threshold to max(N, 1).",
+          "reviewer": "site-review-gwGWHRdK_ICmfr9z6XksRoa1BU0k2r1fMvdR9UwgfbQ",
+          "scope": "The target covers Hilliard’s second conjecture in the first COMMENTS paragraph. The first conjecture on counts above one and Noe’s later attribution of positivity to Oppermann have separate coordinates.",
+          "source_statement": "A089610 gives the interval in NAME, the starting index in OFFSET and the conjecture in the second assertion of the first COMMENTS paragraph. The frozen README records these coordinates."
+        },
+        "dependencies": "The target imports natural primality and natural finite intervals from Mathlib. The TrureTuring import appears in Solution.lean for the separate disproof submission.",
+        "domains": "Lean takes n, N and prime candidates in ℕ and produces a natural cardinality. The OEIS indices described as integers with n ≥ N ≥ 1 are positive naturals.",
+        "evidence": {
+          "audit_sha256": "1aa0826794ccb97f35fc8c358e0239f2178deb071125d7b4a11c4359b6b92fdd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "140cae8e273602e92ba8d4741bf86075917cbce722309c33d76888b7e32d39cf"
+        },
+        "nonvacuity": "For every natural threshold there are infinitely many indices at or above it. An empty prime interval contributes the count zero and leaves the comparison meaningful.",
+        "preparer": "site-publication-78e2d99216f6b342ed62edb7e52a1481c0b2b0ab",
+        "reviewer": "site-review-gwGWHRdK_ICmfr9z6XksRoa1BU0k2r1fMvdR9UwgfbQ",
+        "source_sha256": "4275179c2e28ab6b37a6c123a69c458ed1bae8661fd9201c49cc2bef5c635432",
+        "target_digest": "3cb8b1d40d7272b4a9fa16570f62794ed93dc6f47d5ac8680f1930ba12333201"
+      },
       "source": {
         "authors": [
           "Cino Hilliard"
@@ -34,7 +58,7 @@
         "revision": "78e2d99216f6b342ed62edb7e52a1481c0b2b0ab",
         "sha256": "4275179c2e28ab6b37a6c123a69c458ed1bae8661fd9201c49cc2bef5c635432"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3cb8b1d40d7272b4a9fa16570f62794ed93dc6f47d5ac8680f1930ba12333201"
     }
   }
